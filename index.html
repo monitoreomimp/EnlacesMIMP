@@ -193,12 +193,24 @@ button { font-family:inherit; }
 .filter-count { margin-left:auto; font-size:13.5px; color:var(--text-3); white-space:nowrap; }
 
 /* ── Grupos ── */
-.groups { padding:28px 0 48px; display:flex; flex-direction:column; gap:32px; }
-.group { display:flex; flex-direction:column; gap:14px; }
+.groups { padding:28px 0 48px; display:flex; flex-direction:column; gap:40px; }
+.group { display:flex; flex-direction:column; gap:18px; }
+.group-full { font-size:12.5px; color:var(--text-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.office-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); grid-auto-flow:row dense; gap:26px 16px; }
+.subgroup { display:flex; flex-direction:column; gap:12px; min-width:0; }
+.subgroup .grid { grid-template-columns:repeat(var(--n,1), minmax(0,1fr)); align-items:stretch; flex:1; }
+.subgroup.span-1 { grid-column:span 1; --n:1; } .subgroup.span-2 { grid-column:span 2; --n:2; } .subgroup.span-3 { grid-column:span 3; --n:3; }
+@media (max-width:1100px) {
+  .office-grid { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .subgroup.span-3 { grid-column:span 2; --n:2; }
+}
+.sub-head { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:var(--text); }
+.sub-head svg { width:16px; height:16px; color:var(--cat); flex-shrink:0; }
+.sub-head em { font-style:normal; font-size:12px; font-weight:600; color:var(--text-4); }
 .group-head { display:flex; align-items:center; gap:10px; }
 .group-ico { width:26px; height:26px; border-radius:8px; display:flex; align-items:center; justify-content:center; background:var(--cat-bg); color:var(--cat); flex-shrink:0; }
 .group-ico svg { width:15px; height:15px; }
-.group-name { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cat); }
+.group-name { white-space:nowrap; font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cat); }
 .group-count { font-size:12px; color:var(--text-4); }
 .group-line { flex:1; height:1px; background:var(--line); }
 .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:16px; }
@@ -206,10 +218,11 @@ button { font-family:inherit; }
 /* ── Tarjeta ── */
 .card { position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px 22px 20px; display:flex; flex-direction:column; gap:16px; min-width:0; box-shadow:0 1px 2px rgba(16,24,40,.04), 0 2px 8px rgba(16,24,40,.03); transition:box-shadow .18s, border-color .18s, transform .18s; }
 .card::before { content:""; position:absolute; left:0; top:0; right:0; height:3px; background:var(--cat); opacity:.85; }
+.card { cursor:default; }
 .card:hover { box-shadow:0 14px 32px rgba(16,24,40,.10); border-color:#C9D3E0; transform:translateY(-2px); }
-.card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .card-tag { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cat); background:var(--cat-bg); padding:4px 9px; border-radius:6px; }
-.card-freq { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--text-2); }
+.card-freq { align-self:flex-start; margin-top:-4px; display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--text-2); }
 .card-freq i { width:6px; height:6px; border-radius:50%; background:var(--ok); }
 .card-head { display:flex; flex-direction:column; gap:10px; }
 .card-title-row { display:flex; align-items:center; gap:12px; }
@@ -222,6 +235,11 @@ button { font-family:inherit; }
 .feat { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#3A4350; background:#F4F6F9; border:1px solid var(--line-2); padding:4px 9px; border-radius:999px; }
 .feat::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--cat); }
 .card-actions { margin-top:auto; padding-top:4px; display:flex; flex-direction:column; gap:10px; }
+.btn-ir { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 14px; border-radius:999px; background:var(--blue-dk); color:#fff; font-size:13.5px; font-weight:600; text-decoration:none; flex-shrink:0; transition:background .12s; }
+.btn-ir svg { width:14px; height:14px; transition:transform .15s; }
+.btn-ir:hover { background:var(--blue-dkr); color:#fff; }
+.btn-ir:hover svg { transform:translate(2px,-2px); }
+.btn-ir.pending { background:#F1F2F4; color:var(--muted); }
 .btn-main svg { width:15px; height:15px; transition:transform .15s; }
 .btn-main:hover svg { transform:translate(2px,-2px); }
 .btn-main { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; border-radius:10px; background:var(--blue-dk); color:#fff; font-size:14px; font-weight:600; text-decoration:none; transition:background .12s; }
@@ -261,9 +279,13 @@ button { font-family:inherit; }
   .filter-count { display:none; }
   .groups { padding:12px 0 28px; gap:24px; }
   .grid { grid-template-columns:1fr; gap:12px; }
+  .office-grid { grid-template-columns:1fr; gap:20px; }
+  .subgroup.span-1, .subgroup.span-2, .subgroup.span-3 { grid-column:span 1; --n:1; }
   .card { padding:16px; gap:14px; }
   .card-title { font-size:17px; }
   .card-desc { display:none; }
+  .group-full { display:none; }
+  .btn-ir { height:38px; padding:0 16px; }
   .hero-band::before { display:none; }
   .btn-main { height:46px; font-size:14.5px; }
   .link { font-size:13px; padding:10px 12px; }
@@ -299,7 +321,7 @@ button { font-family:inherit; }
       </div>
       <label class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7584" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
-        <input id="searchInput" type="search" placeholder="Buscar tablero, visor o registro…" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="Buscar herramienta, sección u oficina…" autocomplete="off">
       </label>
     </div>
     <div class="filters" id="filtersBar" style="display:none"></div>
@@ -329,6 +351,24 @@ let searchTerm = '';
 
 const splitLines = raw => raw.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n');
 const splitCols  = line => line.split('\t').map(c => (c||'').trim().replace(/^"|"$/g,''));
+// Lector TSV que respeta celdas entre comillas con saltos de línea dentro
+function parseTSV(raw) {
+  const rows = []; let row = [], cell = '', q = false;
+  raw = raw.replace(/\r\n?/g, '\n');
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+    if (q) {
+      if (ch === '"' && raw[i+1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') q = false;
+      else cell += ch;
+    } else if (ch === '"' && cell === '') q = true;
+    else if (ch === '\t') { row.push(cell); cell = ''; }
+    else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += ch;
+  }
+  row.push(cell); rows.push(row);
+  return rows.map(r => r.map(c => c.replace(/\s+/g, ' ').trim()));
+}
 
 async function fetchText(url) {
   let lastErr = null;
@@ -369,34 +409,27 @@ async function loadAll() {
 }
 
 function parseHerramientas(raw) {
-  // Las columnas se leen por NOMBRE de encabezado (el orden no importa):
-  // Sección | Descripción | Etiqueta | Herramientas | Enlaces | Imagen (opcional) | Destacados (opcional)
+  // Cada fila es una herramienta (una tarjeta). Columnas leídas por NOMBRE de encabezado (el orden no importa):
+  // Sección | Herramienta | Descripción | Destacados | Oficina | Enlaces | Imagen (opcional)
   DATA.herramientas = [];
   const norm = t => (t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
-  const lines = splitLines(raw);
-  // Busca la fila de encabezados (puede haber filas vacías arriba)
-  let hIdx = lines.findIndex(l => splitCols(l).some(c => norm(c) === 'seccion'));
-  let col;
-  if (hIdx >= 0) {
-    const head = splitCols(lines[hIdx]).map(norm);
-    const pos = (...names) => { for (const n of names) { const i = head.indexOf(n); if (i >= 0) return i; } return -1; };
-    col = { s:pos('seccion'), d:pos('descripcion'), e:pos('etiqueta','categoria'), h:pos('herramientas','herramienta'),
-            u:pos('enlaces','enlace','url'), i:pos('imagen','icono'), f:pos('destacados','destacado') };
-  } else {
-    hIdx = -1; col = { s:0, d:1, e:2, h:3, u:4, i:5, f:6 };   // sin encabezados: orden clásico
-  }
-  const get = (cols, i) => i >= 0 ? (cols[i] || '') : '';
-  let lastS = '', lastD = '', lastE = '', lastI = '', lastF = '';
-  for (const line of lines.slice(hIdx + 1)) {
-    if (!line.trim()) continue;
-    const c = splitCols(line);
-    const seccion = get(c,col.s), descripcion = get(c,col.d), etiqueta = get(c,col.e),
-          herramienta = get(c,col.h), enlace = get(c,col.u), imagen = get(c,col.i), destacados = get(c,col.f);
-    if (!seccion && !herramienta) continue;
-    if (seccion) { lastS = seccion; lastD = descripcion; lastE = etiqueta || lastE; lastI = imagen; lastF = destacados; }
-    else { if (descripcion) lastD = descripcion; if (etiqueta) lastE = etiqueta; }
-    if (!lastS) continue;
-    DATA.herramientas.push({ seccion:lastS, descripcion:lastD, etiqueta:lastE, herramienta, enlace, imagen:lastI, destacados:lastF });
+  const lines = parseTSV(raw);
+  const hIdx = lines.findIndex(l => { const c = l.map(norm); return c.includes('herramienta') || c.includes('herramientas'); });
+  if (hIdx < 0) { debug('No se encontró la fila de encabezados (falta la columna "Herramienta")'); return; }
+  const head = lines[hIdx].map(norm);
+  const pos = (...names) => { for (const n of names) { const i = head.indexOf(n); if (i >= 0) return i; } return -1; };
+  const col = { s:pos('seccion'), h:pos('herramienta','herramientas'), d:pos('descripcion'), f:pos('destacados','destacado'),
+                o:pos('oficina','etiqueta'), u:pos('enlaces','enlace','url'), i:pos('imagen','icono') };
+  const get = (c, i) => i >= 0 ? (c[i] || '') : '';
+  let lastS = '', lastO = '';
+  for (const c of lines.slice(hIdx + 1)) {
+    const herramienta = get(c,col.h);
+    if (!herramienta) continue;
+    // Sección y Oficina vacías heredan el valor de la fila de arriba
+    const seccion = get(c,col.s) || lastS; lastS = seccion;
+    const oficina = get(c,col.o) || lastO; lastO = oficina;
+    DATA.herramientas.push({ herramienta, seccion:seccion || 'Otras herramientas', oficina:oficina || 'Otras',
+      descripcion:get(c,col.d), destacados:get(c,col.f), enlace:get(c,col.u), imagen:get(c,col.i) });
   }
 }
 
@@ -428,68 +461,73 @@ const ICONS = {
   estadistica:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
   calidad:   '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/>',
   grid:      '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
-  flecha:    '<path d="M7 17L17 7M9 7h8v8"/>'
+  flecha:    '<path d="M7 17L17 7M9 7h8v8"/>',
+  oficina:   '<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M3 21h18M8 11h.01M12 11h.01M16 11h.01"/>',
+  convenio:  '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 16.5c1-1.4 1.8-1.4 2.4 0s1.6 1.4 2.6-.4M9 12h6"/>',
+  politicas: '<path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z"/>'
 };
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k] || ICONS.grid}</svg>`;
 const sinTilde = t => (t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 
 // Icono de la tarjeta: si la columna Imagen trae un nombre de icono (ej. "mapa") se usa ese;
 // si trae un archivo (ej. demuna.png) o URL, se usa la imagen; si está vacía, se elige por palabras clave.
-function iconoSeccion(s) {
-  const v = (s.imagen||'').trim();
+function iconoHerramienta(h) {
+  const v = (h.imagen||'').trim();
   if (v && ICONS[sinTilde(v)]) return svg(sinTilde(v));
   if (v) return `<img src="${imgSrc(v)}" alt="" loading="lazy" onerror="this.outerHTML=svg('tablero')">`;
   const reglas = [
     [/ubigeo|valida|calidad|normaliz/, 'validador'],
+    [/convenio/, 'convenio'],
+    [/encuesta|registro|padron|base de datos/, 'base'],
+    [/obligacion/, 'reporte'],
+    [/cuidado/, 'politicas'],
     [/atencion|atendid|poblacion|usuari|beneficiari/, 'personas'],
+    [/territor|mapa|visor|georref/, 'mapa'],
     [/indicador|meta|estrateg/, 'indicador'],
     [/resumen|reporte|pdf|ficha/, 'reporte'],
-    [/emergencia|alerta|riesgo|fen\b/, 'alerta'],
-    [/mapa|visor|georref|territor/, 'mapa'],
-    
-    [/registro|base de datos|padron/, 'base']
+    [/emergencia|alerta|riesgo|fen\b/, 'alerta']
   ];
-  // Primero se busca en el título; si no hay coincidencia, en la descripción
-  const r = reglas.find(([re]) => re.test(sinTilde(s.seccion))) || reglas.find(([re]) => re.test(sinTilde(s.descripcion)));
+  // Primero se busca en el nombre; si no hay coincidencia, en la descripción
+  const r = reglas.find(([re]) => re.test(sinTilde(h.herramienta))) || reglas.find(([re]) => re.test(sinTilde(h.descripcion)));
   return svg(r ? r[1] : 'tablero');
 }
-function iconoEtiqueta(e) {
-  const t = sinTilde(e);
-  if (/estad/.test(t)) return 'estadistica';
-  if (/calidad|dato/.test(t)) return 'calidad';
-  if (/mapa|territ|geo/.test(t)) return 'mapa';
-  if (/emerg|alerta|riesgo/.test(t)) return 'alerta';
+function iconoSeccion(sec) {
+  const t = sinTilde(sec);
+  if (/estad|reporte/.test(t)) return 'estadistica';
+  if (/calidad/.test(t)) return 'calidad';
+  if (/indicador/.test(t)) return 'indicador';
+  if (/convenio/.test(t)) return 'convenio';
   if (/registro|base/.test(t)) return 'base';
+  if (/territ|mapa|gobierno|region/.test(t)) return 'mapa';
+  if (/politica|servicio/.test(t)) return 'politicas';
+  if (/emerg|alerta|riesgo/.test(t)) return 'alerta';
   return 'grid';
 }
-// Colores sobrios por categoría (se asignan en orden de aparición)
+// Oficina: "Oficina de Gestión Descentralizada - OGD" → sigla OGD + nombre completo
+function partesOficina(o) {
+  const m = o.match(/^(.*?)\s*[-–—]\s*([A-ZÁÉÍÓÚÑ]{2,})\s*$/);
+  if (m) return { sigla:m[2], nombre:m[1].replace(/\s+/g,' ').trim() };
+  return { sigla:o.trim(), nombre:'' };
+}
+// Colores sobrios por oficina (se asignan en orden de aparición)
 const PALETA = [
   ['#1F5FA8','#EAF1FA'], ['#1E7F74','#E5F3F0'], ['#6A4F9A','#F0ECF7'],
   ['#9A6A1A','#FAF1E1'], ['#A23B4E','#F9EBEE'], ['#4A5A6E','#EEF1F5']
 ];
-function colorEtiqueta(e) {
-  const i = [...new Set(getSecciones().map(s => s.etiqueta))].indexOf(e);
+function colorOficina(o) {
+  const i = oficinas().indexOf(o);
   const [c, bg] = PALETA[(i < 0 ? 0 : i) % PALETA.length];
   return `--cat:${c};--cat-bg:${bg}`;
 }
 
-// ── Secciones agrupadas ──
-function getSecciones() {
-  const map = {}, orden = [];
-  DATA.herramientas.forEach(h => {
-    if (!map[h.seccion]) { map[h.seccion] = { seccion:h.seccion, descripcion:h.descripcion, etiqueta:h.etiqueta || 'Otros', imagen:h.imagen, destacados:h.destacados, links:[] }; orden.push(h.seccion); }
-    if (h.herramienta) map[h.seccion].links.push({ herramienta:h.herramienta, url:h.enlace });
-  });
-  return orden.map(s => map[s]);
-}
+// ── Agrupación ──
+const oficinas = () => [...new Set(DATA.herramientas.map(h => h.oficina))];
 
 function buildFilters() {
-  const secciones = getSecciones();
-  const etiquetas = [...new Set(secciones.map(s => s.etiqueta))];
   const bar = document.getElementById('filtersBar');
-  const chip = (val, label, n, ico, style) => `<button class="chip${activeFilter===val?' active':''}" data-filter="${val}" style="${style||''}">${ico ? svg(ico) : ''}${label}<span>${n}</span></button>`;
-  bar.innerHTML = chip('TODAS', 'Todas', secciones.length, 'grid')
-    + etiquetas.map(e => chip(e, e, secciones.filter(s => s.etiqueta === e).length, iconoEtiqueta(e), colorEtiqueta(e))).join('')
+  const chip = (val, label, n, ico, style) => `<button class="chip${activeFilter===val?' active':''}" data-filter="${val}" style="${style||''}" title="${val==='TODAS'?'':val}">${ico ? svg(ico) : ''}${label}<span>${n}</span></button>`;
+  bar.innerHTML = chip('TODAS', 'Todas', DATA.herramientas.length, 'grid')
+    + oficinas().map(o => chip(o, partesOficina(o).sigla, DATA.herramientas.filter(h => h.oficina === o).length, 'oficina', colorOficina(o))).join('')
     + '<span class="filter-count" id="filterCount"></span>';
   bar.style.display = 'flex';
   bar.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
@@ -510,20 +548,42 @@ function clearSearch() {
 
 function renderCards() {
   const list = document.getElementById('moduleList');
-  const visibles = getSecciones().filter(s => {
-    if (activeFilter !== 'TODAS' && s.etiqueta.toUpperCase() !== activeFilter.toUpperCase()) return false;
-    if (!searchTerm) return true;
-    return (s.seccion + ' ' + s.descripcion + ' ' + s.links.map(l => l.herramienta).join(' ')).toLowerCase().includes(searchTerm);
+  const q = sinTilde(searchTerm);
+  const visibles = DATA.herramientas.filter(h => {
+    if (activeFilter !== 'TODAS' && h.oficina !== activeFilter) return false;
+    if (!q) return true;
+    return sinTilde([h.herramienta, h.descripcion, h.destacados, h.seccion, h.oficina].join(' ')).includes(q);
   });
 
-  const grupos = {}, orden = [];
-  visibles.forEach(s => { if (!grupos[s.etiqueta]) { grupos[s.etiqueta] = []; orden.push(s.etiqueta); } grupos[s.etiqueta].push(s); });
+  // Oficina → Sección → herramientas (respetando el orden del Sheet)
+  const arbol = new Map();
+  visibles.forEach(h => {
+    if (!arbol.has(h.oficina)) arbol.set(h.oficina, new Map());
+    const secs = arbol.get(h.oficina);
+    if (!secs.has(h.seccion)) secs.set(h.seccion, []);
+    secs.get(h.seccion).push(h);
+  });
 
-  list.innerHTML = orden.map(g => `
-    <section class="group" style="${colorEtiqueta(g)}">
-      <div class="group-head"><span class="group-ico">${svg(iconoEtiqueta(g))}</span><span class="group-name">${g}</span><span class="group-count">${grupos[g].length}</span><span class="group-line"></span></div>
-      <div class="grid">${grupos[g].map(cardHtml).join('')}</div>
-    </section>`).join('')
+  list.innerHTML = [...arbol].map(([of, secs]) => {
+    const { sigla, nombre } = partesOficina(of);
+    const total = [...secs.values()].reduce((n, a) => n + a.length, 0);
+    return `
+    <section class="group" style="${colorOficina(of)}">
+      <div class="group-head">
+        <span class="group-ico">${svg('oficina')}</span>
+        <span class="group-name">${sigla} (${total})</span>
+        ${nombre ? `<span class="group-full">${nombre}</span>` : ''}
+        <span class="group-line"></span>
+      </div>
+      <div class="office-grid">
+      ${[...secs].map(([sec, items]) => `
+      <div class="subgroup span-${Math.min(items.length, 3)}">
+        <div class="sub-head">${svg(iconoSeccion(sec))}<span>${sec}</span><em>${items.length}</em></div>
+        <div class="grid">${items.map(cardHtml).join('')}</div>
+      </div>`).join('')}
+      </div>
+    </section>`;
+  }).join('')
     || `<div class="empty"><strong>No encontramos herramientas con ese criterio</strong><button onclick="clearSearch()">Limpiar búsqueda</button></div>`;
 
   const fc = document.getElementById('filterCount');
@@ -535,31 +595,32 @@ const isPending = l => !l.url || l.url.toLowerCase() === 'pendiente';
 // Imagen: nombre de archivo dentro de /imagenes (ej. demuna.png) o una URL completa
 const imgSrc = v => /^https?:\/\//i.test(v) ? v : 'imagenes/' + encodeURIComponent(v);
 
-function cardHtml(s) {
-  const meta = DATA.meta[s.seccion] || {};
-  const live = s.links.filter(l => !isPending(l));
-  const main = live.find(l => /tablero|visor/i.test(l.herramienta)) || live[0];
-  const others = s.links.filter(l => l !== main);
+// Destacados: separados por ";" (si no hay ";", se acepta " · " como separador)
+function destacados(t) {
+  t = t || '';
+  const partes = t.includes(';') ? t.split(';') : t.split(/\s+·\s+|\s*[|•]\s*/);
+  return partes.map(x => x.trim()).filter(Boolean);
+}
+
+function cardHtml(h) {
+  const meta = DATA.meta[h.herramienta] || DATA.meta[h.seccion] || {};
   const showFreq = meta.periodicidad && meta.periodicidad !== 'No aplica';
-  const feats = (s.destacados||'').split(/[;|•]/).map(x => x.trim()).filter(Boolean);
+  const feats = destacados(h.destacados);
+  const ir = isPending({ url:h.enlace })
+    ? `<span class="btn-ir pending">Pronto</span>`
+    : `<a class="btn-ir" href="${h.enlace}" target="_blank" rel="noopener" aria-label="Ir a ${h.herramienta}">Ir ${svg('flecha')}</a>`;
 
   return `
-  <article class="card" style="${colorEtiqueta(s.etiqueta)}">
+  <article class="card">
     <div class="card-top">
-      <span class="card-icon">${iconoSeccion(s)}</span>
-      ${showFreq ? `<span class="card-freq"><i></i>${meta.periodicidad}</span>` : ''}
+      <span class="card-icon">${iconoHerramienta(h)}</span>
+      ${ir}
     </div>
     <div class="card-head">
-      <h3 class="card-title">${s.seccion}</h3>
-      ${s.descripcion ? `<p class="card-desc">${s.descripcion}</p>` : ''}
+      <h3 class="card-title">${h.herramienta}</h3>
+      ${showFreq ? `<span class="card-freq"><i></i>${meta.periodicidad}</span>` : ''}
+      ${h.descripcion ? `<p class="card-desc">${h.descripcion}</p>` : ''}
       ${feats.length ? `<div class="feats">${feats.map(f => `<span class="feat">${f}</span>`).join('')}</div>` : ''}
-    </div>
-    <div class="card-actions">
-      ${main ? `<a class="btn-main" href="${main.url}" target="_blank" rel="noopener">${main.herramienta}${svg('flecha')}</a>` : ''}
-      ${others.length ? `<div class="links">${others.map(l => isPending(l)
-          ? `<span class="link pending">${l.herramienta} · pronto</span>`
-          : `<a class="link" href="${l.url}" target="_blank" rel="noopener">${l.herramienta} ↗</a>`).join('')}</div>` : ''}
-      ${!s.links.length ? '<span class="no-links">Sin enlaces configurados</span>' : ''}
     </div>
   </article>`;
 }
