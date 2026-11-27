@@ -166,7 +166,10 @@ button { font-family:inherit; }
 
 /* ── Contenido ── */
 .wrap { max-width:1280px; margin:0 auto; padding:0 40px; }
-.hero { padding:40px 0 8px; display:flex; flex-direction:column; gap:24px; }
+.hero-band { background:linear-gradient(180deg,#fff 0%,#F7F9FC 70%,var(--bg) 100%); border-bottom:1px solid var(--line-2); position:relative; overflow:hidden; }
+.hero-band::before { content:""; position:absolute; inset:0; background-image:radial-gradient(#D6E0EE 1px, transparent 1px); background-size:18px 18px; opacity:.55; -webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%); mask-image:linear-gradient(90deg,transparent 35%,#000 100%); pointer-events:none; }
+.hero-band .wrap { position:relative; }
+.hero { padding:40px 0 24px; display:flex; flex-direction:column; gap:24px; }
 .hero-row { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; }
 .hero-text { display:flex; flex-direction:column; gap:6px; }
 .hero-app { display:none; font-size:12px; font-weight:700; color:var(--red); }
@@ -182,33 +185,45 @@ button { font-family:inherit; }
 .filters { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
 .chip { display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--line-3); background:#fff; color:#3A4350; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; transition:border-color .12s, color .12s; }
 .chip span { font-size:12px; color:var(--text-4); }
+.chip svg { width:15px; height:15px; flex-shrink:0; color:var(--cat,#5A6472); }
+.chip.active svg { color:#fff; }
 .chip:hover { border-color:var(--blue-dk); color:var(--blue-dk); }
 .chip.active { background:var(--blue-dk); border-color:var(--blue-dk); color:#fff; }
 .chip.active span { color:#B9CCE6; }
 .filter-count { margin-left:auto; font-size:13.5px; color:var(--text-3); white-space:nowrap; }
 
 /* ── Grupos ── */
-.groups { padding:20px 0 48px; display:flex; flex-direction:column; gap:32px; }
+.groups { padding:28px 0 48px; display:flex; flex-direction:column; gap:32px; }
 .group { display:flex; flex-direction:column; gap:14px; }
-.group-head { display:flex; align-items:center; gap:12px; }
-.group-name { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#3A4350; }
+.group-head { display:flex; align-items:center; gap:10px; }
+.group-ico { width:26px; height:26px; border-radius:8px; display:flex; align-items:center; justify-content:center; background:var(--cat-bg); color:var(--cat); flex-shrink:0; }
+.group-ico svg { width:15px; height:15px; }
+.group-name { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cat); }
 .group-count { font-size:12px; color:var(--text-4); }
 .group-line { flex:1; height:1px; background:var(--line); }
 .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:16px; }
 
 /* ── Tarjeta ── */
-.card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:20px; display:flex; flex-direction:column; gap:16px; min-width:0; transition:box-shadow .15s, border-color .15s; }
-.card:hover { box-shadow:0 10px 28px rgba(16,24,40,.08); border-color:#C9D3E0; }
-.card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-.card-tag { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); }
+.card { position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px 22px 20px; display:flex; flex-direction:column; gap:16px; min-width:0; box-shadow:0 1px 2px rgba(16,24,40,.04), 0 2px 8px rgba(16,24,40,.03); transition:box-shadow .18s, border-color .18s, transform .18s; }
+.card::before { content:""; position:absolute; left:0; top:0; right:0; height:3px; background:var(--cat); opacity:.85; }
+.card:hover { box-shadow:0 14px 32px rgba(16,24,40,.10); border-color:#C9D3E0; transform:translateY(-2px); }
+.card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.card-tag { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cat); background:var(--cat-bg); padding:4px 9px; border-radius:6px; }
 .card-freq { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--text-2); }
 .card-freq i { width:6px; height:6px; border-radius:50%; background:var(--ok); }
-.card-head { display:flex; flex-direction:column; gap:6px; }
+.card-head { display:flex; flex-direction:column; gap:10px; }
 .card-title-row { display:flex; align-items:center; gap:12px; }
-.card-icon { width:40px; height:40px; object-fit:contain; flex-shrink:0; border-radius:10px; }
-.card-title { font-size:18px; font-weight:700; line-height:1.25; letter-spacing:-.01em; text-wrap:pretty; }
+.card-icon { width:48px; height:48px; flex-shrink:0; border-radius:12px; display:flex; align-items:center; justify-content:center; background:var(--cat-bg); color:var(--cat); box-shadow:inset 0 0 0 1px rgba(0,0,0,.03); }
+.card-icon svg { width:24px; height:24px; }
+.card-icon img { width:30px; height:30px; object-fit:contain; }
+.card-title { font-size:17.5px; font-weight:700; line-height:1.25; letter-spacing:-.01em; text-wrap:pretty; }
 .card-desc { font-size:13.5px; line-height:1.5; color:var(--text-2); text-wrap:pretty; }
-.card-actions { margin-top:auto; display:flex; flex-direction:column; gap:10px; }
+.feats { display:flex; flex-wrap:wrap; gap:6px; }
+.feat { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#3A4350; background:#F4F6F9; border:1px solid var(--line-2); padding:4px 9px; border-radius:999px; }
+.feat::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--cat); }
+.card-actions { margin-top:auto; padding-top:4px; display:flex; flex-direction:column; gap:10px; }
+.btn-main svg { width:15px; height:15px; transition:transform .15s; }
+.btn-main:hover svg { transform:translate(2px,-2px); }
 .btn-main { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; border-radius:10px; background:var(--blue-dk); color:#fff; font-size:14px; font-weight:600; text-decoration:none; transition:background .12s; }
 .btn-main:hover { background:var(--blue-dkr); color:#fff; }
 .links { display:flex; flex-wrap:wrap; gap:6px; }
@@ -249,6 +264,7 @@ button { font-family:inherit; }
   .card { padding:16px; gap:14px; }
   .card-title { font-size:17px; }
   .card-desc { display:none; }
+  .hero-band::before { display:none; }
   .btn-main { height:46px; font-size:14.5px; }
   .link { font-size:13px; padding:10px 12px; }
 }
@@ -272,7 +288,7 @@ button { font-family:inherit; }
   </button>
 </header>
 
-<main class="wrap">
+<div class="hero-band"><div class="wrap">
   <section class="hero">
     <div class="hero-row">
       <div class="hero-text">
@@ -288,7 +304,9 @@ button { font-family:inherit; }
     </div>
     <div class="filters" id="filtersBar" style="display:none"></div>
   </section>
+</div></div>
 
+<main class="wrap">
   <div id="homeLoadingMsg"><span class="hub-loading"><span class="spin"></span> Cargando información…</span></div>
   <div class="groups" id="moduleList"></div>
   <div class="debug-box" id="debugBox"></div>
@@ -351,19 +369,34 @@ async function loadAll() {
 }
 
 function parseHerramientas(raw) {
-  // Sección | Descripción | Etiqueta | Herramientas | Enlaces | Imagen
+  // Las columnas se leen por NOMBRE de encabezado (el orden no importa):
+  // Sección | Descripción | Etiqueta | Herramientas | Enlaces | Imagen (opcional) | Destacados (opcional)
   DATA.herramientas = [];
-  let lastS = '', lastD = '', lastE = '', lastI = '';
-  for (const line of splitLines(raw)) {
+  const norm = t => (t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+  const lines = splitLines(raw);
+  // Busca la fila de encabezados (puede haber filas vacías arriba)
+  let hIdx = lines.findIndex(l => splitCols(l).some(c => norm(c) === 'seccion'));
+  let col;
+  if (hIdx >= 0) {
+    const head = splitCols(lines[hIdx]).map(norm);
+    const pos = (...names) => { for (const n of names) { const i = head.indexOf(n); if (i >= 0) return i; } return -1; };
+    col = { s:pos('seccion'), d:pos('descripcion'), e:pos('etiqueta','categoria'), h:pos('herramientas','herramienta'),
+            u:pos('enlaces','enlace','url'), i:pos('imagen','icono'), f:pos('destacados','destacado') };
+  } else {
+    hIdx = -1; col = { s:0, d:1, e:2, h:3, u:4, i:5, f:6 };   // sin encabezados: orden clásico
+  }
+  const get = (cols, i) => i >= 0 ? (cols[i] || '') : '';
+  let lastS = '', lastD = '', lastE = '', lastI = '', lastF = '';
+  for (const line of lines.slice(hIdx + 1)) {
     if (!line.trim()) continue;
-    const [seccion, descripcion, etiqueta, herramienta, enlace, imagen] = splitCols(line);
-    if (seccion === 'Sección') continue;
-    if (seccion) lastS = seccion;
-    if (descripcion) lastD = descripcion;
-    if (etiqueta) lastE = etiqueta;
-    if (seccion) lastI = imagen || '';
+    const c = splitCols(line);
+    const seccion = get(c,col.s), descripcion = get(c,col.d), etiqueta = get(c,col.e),
+          herramienta = get(c,col.h), enlace = get(c,col.u), imagen = get(c,col.i), destacados = get(c,col.f);
+    if (!seccion && !herramienta) continue;
+    if (seccion) { lastS = seccion; lastD = descripcion; lastE = etiqueta || lastE; lastI = imagen; lastF = destacados; }
+    else { if (descripcion) lastD = descripcion; if (etiqueta) lastE = etiqueta; }
     if (!lastS) continue;
-    if (herramienta || seccion) DATA.herramientas.push({ seccion:lastS, descripcion:lastD, etiqueta:lastE, herramienta:herramienta||'', enlace:enlace||'', imagen:lastI });
+    DATA.herramientas.push({ seccion:lastS, descripcion:lastD, etiqueta:lastE, herramienta, enlace, imagen:lastI, destacados:lastF });
   }
 }
 
@@ -382,11 +415,69 @@ function parseMeta(raw) {
   }
 }
 
+// ── Iconos (trazo, 24×24) ──
+const ICONS = {
+  reporte:   '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17v-3M12 17v-5M15 17v-2"/>',
+  indicador: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 3v2M21 12h-2"/>',
+  validador: '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/>',
+  mapa:      '<path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  alerta:    '<path d="M10.3 4.2L2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/>',
+  personas:  '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.8c1.8.6 3 2.4 3 5.2"/>',
+  base:      '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5.5"/><path d="M4.5 12v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V12"/>',
+  tablero:   '<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 16.5v-4M12 16.5v-8M16.5 16.5v-6"/>',
+  estadistica:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+  calidad:   '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/>',
+  grid:      '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  flecha:    '<path d="M7 17L17 7M9 7h8v8"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k] || ICONS.grid}</svg>`;
+const sinTilde = t => (t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+// Icono de la tarjeta: si la columna Imagen trae un nombre de icono (ej. "mapa") se usa ese;
+// si trae un archivo (ej. demuna.png) o URL, se usa la imagen; si está vacía, se elige por palabras clave.
+function iconoSeccion(s) {
+  const v = (s.imagen||'').trim();
+  if (v && ICONS[sinTilde(v)]) return svg(sinTilde(v));
+  if (v) return `<img src="${imgSrc(v)}" alt="" loading="lazy" onerror="this.outerHTML=svg('tablero')">`;
+  const reglas = [
+    [/ubigeo|valida|calidad|normaliz/, 'validador'],
+    [/atencion|atendid|poblacion|usuari|beneficiari/, 'personas'],
+    [/indicador|meta|estrateg/, 'indicador'],
+    [/resumen|reporte|pdf|ficha/, 'reporte'],
+    [/emergencia|alerta|riesgo|fen\b/, 'alerta'],
+    [/mapa|visor|georref|territor/, 'mapa'],
+    
+    [/registro|base de datos|padron/, 'base']
+  ];
+  // Primero se busca en el título; si no hay coincidencia, en la descripción
+  const r = reglas.find(([re]) => re.test(sinTilde(s.seccion))) || reglas.find(([re]) => re.test(sinTilde(s.descripcion)));
+  return svg(r ? r[1] : 'tablero');
+}
+function iconoEtiqueta(e) {
+  const t = sinTilde(e);
+  if (/estad/.test(t)) return 'estadistica';
+  if (/calidad|dato/.test(t)) return 'calidad';
+  if (/mapa|territ|geo/.test(t)) return 'mapa';
+  if (/emerg|alerta|riesgo/.test(t)) return 'alerta';
+  if (/registro|base/.test(t)) return 'base';
+  return 'grid';
+}
+// Colores sobrios por categoría (se asignan en orden de aparición)
+const PALETA = [
+  ['#1F5FA8','#EAF1FA'], ['#1E7F74','#E5F3F0'], ['#6A4F9A','#F0ECF7'],
+  ['#9A6A1A','#FAF1E1'], ['#A23B4E','#F9EBEE'], ['#4A5A6E','#EEF1F5']
+];
+function colorEtiqueta(e) {
+  const i = [...new Set(getSecciones().map(s => s.etiqueta))].indexOf(e);
+  const [c, bg] = PALETA[(i < 0 ? 0 : i) % PALETA.length];
+  return `--cat:${c};--cat-bg:${bg}`;
+}
+
 // ── Secciones agrupadas ──
 function getSecciones() {
   const map = {}, orden = [];
   DATA.herramientas.forEach(h => {
-    if (!map[h.seccion]) { map[h.seccion] = { seccion:h.seccion, descripcion:h.descripcion, etiqueta:h.etiqueta || 'Otros', imagen:h.imagen, links:[] }; orden.push(h.seccion); }
+    if (!map[h.seccion]) { map[h.seccion] = { seccion:h.seccion, descripcion:h.descripcion, etiqueta:h.etiqueta || 'Otros', imagen:h.imagen, destacados:h.destacados, links:[] }; orden.push(h.seccion); }
     if (h.herramienta) map[h.seccion].links.push({ herramienta:h.herramienta, url:h.enlace });
   });
   return orden.map(s => map[s]);
@@ -396,9 +487,9 @@ function buildFilters() {
   const secciones = getSecciones();
   const etiquetas = [...new Set(secciones.map(s => s.etiqueta))];
   const bar = document.getElementById('filtersBar');
-  const chip = (val, label, n) => `<button class="chip${activeFilter===val?' active':''}" data-filter="${val}">${label}<span>${n}</span></button>`;
-  bar.innerHTML = chip('TODAS', 'Todas', secciones.length)
-    + etiquetas.map(e => chip(e, e, secciones.filter(s => s.etiqueta === e).length)).join('')
+  const chip = (val, label, n, ico, style) => `<button class="chip${activeFilter===val?' active':''}" data-filter="${val}" style="${style||''}">${ico ? svg(ico) : ''}${label}<span>${n}</span></button>`;
+  bar.innerHTML = chip('TODAS', 'Todas', secciones.length, 'grid')
+    + etiquetas.map(e => chip(e, e, secciones.filter(s => s.etiqueta === e).length, iconoEtiqueta(e), colorEtiqueta(e))).join('')
     + '<span class="filter-count" id="filterCount"></span>';
   bar.style.display = 'flex';
   bar.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
@@ -429,8 +520,8 @@ function renderCards() {
   visibles.forEach(s => { if (!grupos[s.etiqueta]) { grupos[s.etiqueta] = []; orden.push(s.etiqueta); } grupos[s.etiqueta].push(s); });
 
   list.innerHTML = orden.map(g => `
-    <section class="group">
-      <div class="group-head"><span class="group-name">${g}</span><span class="group-count">${grupos[g].length}</span><span class="group-line"></span></div>
+    <section class="group" style="${colorEtiqueta(g)}">
+      <div class="group-head"><span class="group-ico">${svg(iconoEtiqueta(g))}</span><span class="group-name">${g}</span><span class="group-count">${grupos[g].length}</span><span class="group-line"></span></div>
       <div class="grid">${grupos[g].map(cardHtml).join('')}</div>
     </section>`).join('')
     || `<div class="empty"><strong>No encontramos herramientas con ese criterio</strong><button onclick="clearSearch()">Limpiar búsqueda</button></div>`;
@@ -450,22 +541,21 @@ function cardHtml(s) {
   const main = live.find(l => /tablero|visor/i.test(l.herramienta)) || live[0];
   const others = s.links.filter(l => l !== main);
   const showFreq = meta.periodicidad && meta.periodicidad !== 'No aplica';
+  const feats = (s.destacados||'').split(/[;|•]/).map(x => x.trim()).filter(Boolean);
 
   return `
-  <article class="card">
+  <article class="card" style="${colorEtiqueta(s.etiqueta)}">
     <div class="card-top">
-      <span class="card-tag">${s.etiqueta}</span>
+      <span class="card-icon">${iconoSeccion(s)}</span>
       ${showFreq ? `<span class="card-freq"><i></i>${meta.periodicidad}</span>` : ''}
     </div>
     <div class="card-head">
-      <div class="card-title-row">
-        ${s.imagen ? `<img class="card-icon" src="${imgSrc(s.imagen)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
-        <h3 class="card-title">${s.seccion}</h3>
-      </div>
+      <h3 class="card-title">${s.seccion}</h3>
       ${s.descripcion ? `<p class="card-desc">${s.descripcion}</p>` : ''}
+      ${feats.length ? `<div class="feats">${feats.map(f => `<span class="feat">${f}</span>`).join('')}</div>` : ''}
     </div>
     <div class="card-actions">
-      ${main ? `<a class="btn-main" href="${main.url}" target="_blank" rel="noopener">${main.herramienta}<span>↗</span></a>` : ''}
+      ${main ? `<a class="btn-main" href="${main.url}" target="_blank" rel="noopener">${main.herramienta}${svg('flecha')}</a>` : ''}
       ${others.length ? `<div class="links">${others.map(l => isPending(l)
           ? `<span class="link pending">${l.herramienta} · pronto</span>`
           : `<a class="link" href="${l.url}" target="_blank" rel="noopener">${l.herramienta} ↗</a>`).join('')}</div>` : ''}
