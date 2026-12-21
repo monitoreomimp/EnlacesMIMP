@@ -2,7 +2,7 @@
 <html lang="es"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Enlace MIMP</title>
+<title>DECIDE MIMP · Datos, territorio y alertas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <style>/* vietnamese */
@@ -144,37 +144,44 @@
 <style>
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 :root {
-  --red:#C8102E; --blue:#0055A5; --blue-dk:#003F7D; --blue-dkr:#002D5C; --blue-lt:#EEF4FF; --blue-lt2:#DCE8FB;
-  --bg:#F5F6F8; --card:#fff; --line:#E2E5EA; --line-2:#EEF0F3; --line-3:#DDE1E7;
-  --text:#14181F; --text-2:#5A6472; --text-3:#6B7584; --text-4:#8A93A1; --muted:#9AA3AF;
-  --ok:#1F9D6B; --sans:'Public Sans', system-ui, sans-serif; --r:14px;
+  /* Identidad DECIDE */
+  --azul:#07366F; --turquesa:#159D98; --morado:#7042B8; --gris:#606A75;
+  --azul-sv:#EAF1F9; --turquesa-sv:#E5F5F3; --morado-sv:#F1EBF9;
+  --red:#7042B8; /* (errores y alertas usan el morado de acento) */
+  --blue:#07366F; --blue-dk:#07366F; --blue-dkr:#052A57; --blue-lt:#EAF1F9; --blue-lt2:#D9E6F4;
+  --bg:#F3F5F7; --card:#fff; --line:#E1E5EA; --line-2:#ECEFF3; --line-3:#D9DEE4;
+  --text:#303B49; --text-2:#606A75; --text-3:#606A75; --text-4:#8A939D; --muted:#A3AAB3;
+  --ok:#159D98; --sans:'Public Sans', system-ui, sans-serif; --r:14px;
 }
 body { font-family:var(--sans); background:var(--bg); color:var(--text); font-size:14px; line-height:1.5; min-height:100vh; -webkit-font-smoothing:antialiased; }
 a { color:var(--blue); } a:hover { color:var(--blue-dk); }
 button { font-family:inherit; }
 
 /* ── Barra superior ── */
-.topbar { background:#fff; border-top:4px solid var(--red); border-bottom:1px solid var(--line); padding:14px 40px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.topbar { position:relative; background:#fff; border-bottom:1px solid var(--line); padding:12px 40px 8px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.topbar::before { content:""; position:absolute; left:0; right:0; top:0; height:4px; background:linear-gradient(90deg, var(--azul) 0 70%, var(--turquesa) 70% 88%, var(--morado) 88% 100%); }
 .brand { display:flex; align-items:center; gap:20px; min-width:0; }
 .brand-logo { height:46px; width:auto; display:block; flex-shrink:0; }
+.decide-logo { margin:-4px 0; height:68px; width:auto; display:block; flex-shrink:0; }
 .brand-div { width:1px; height:38px; background:var(--line); flex-shrink:0; }
 .brand-text { display:flex; flex-direction:column; gap:2px; min-width:0; }
-.brand-name { font-size:18px; font-weight:700; letter-spacing:-.01em; }
+.brand-name { font-size:18px; font-weight:700; letter-spacing:-.01em; color:var(--azul); }
 .brand-sub { font-size:12.5px; color:var(--text-3); }
 .btn-share { flex-shrink:0; display:flex; align-items:center; justify-content:center; gap:8px; height:38px; padding:0 16px; border-radius:10px; border:1px solid #D5DAE1; background:#fff; color:var(--blue-dk); font-size:13.5px; font-weight:600; cursor:pointer; transition:background .12s, border-color .12s; }
 .btn-share:hover { border-color:var(--blue-dk); background:#F1F5FB; }
 
 /* ── Contenido ── */
 .wrap { max-width:1280px; margin:0 auto; padding:0 40px; }
-.hero-band { background:linear-gradient(180deg,#fff 0%,#F7F9FC 70%,var(--bg) 100%); border-bottom:1px solid var(--line-2); position:relative; overflow:hidden; }
-.hero-band::before { content:""; position:absolute; inset:0; background-image:radial-gradient(#D6E0EE 1px, transparent 1px); background-size:18px 18px; opacity:.55; -webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%); mask-image:linear-gradient(90deg,transparent 35%,#000 100%); pointer-events:none; }
+.hero-band { background:linear-gradient(180deg,#fff 0%,#F6F9FC 65%,var(--bg) 100%); border-bottom:1px solid var(--line-2); position:relative; overflow:hidden; }
+.hero-band::before { content:""; position:absolute; inset:0; background-image:radial-gradient(#C9DBEE 1px, transparent 1px); background-size:18px 18px; opacity:.55; -webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%); mask-image:linear-gradient(90deg,transparent 35%,#000 100%); pointer-events:none; }
 .hero-band .wrap { position:relative; }
 .hero { padding:40px 0 24px; display:flex; flex-direction:column; gap:24px; }
 .hero-row { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; }
 .hero-text { display:flex; flex-direction:column; gap:6px; }
-.hero-app { display:none; font-size:12px; font-weight:700; color:var(--red); }
+.hero-app { display:none; font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--azul); }
+.hero-app b { color:var(--turquesa); font-weight:800; }
 .hero-office { display:none; font-size:12px; color:var(--text-3); line-height:1.4; }
-.greeting { font-size:34px; font-weight:700; letter-spacing:-.025em; line-height:1.1; }
+.greeting { color:var(--azul); font-size:34px; font-weight:700; letter-spacing:-.025em; line-height:1.1; }
 .tagline { font-size:15px; color:var(--text-2); }
 .search { display:flex; align-items:center; gap:10px; width:380px; max-width:100%; height:46px; padding:0 16px; background:#fff; border:1px solid var(--line-3); border-radius:12px; box-shadow:0 1px 2px rgba(16,24,40,.04); transition:border-color .15s; }
 .search:focus-within { border-color:var(--blue-dk); }
@@ -183,13 +190,13 @@ button { font-family:inherit; }
 
 /* ── Filtros ── */
 .filters { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-.chip { display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--line-3); background:#fff; color:#3A4350; font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; transition:border-color .12s, color .12s; }
+.chip { display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--line-3); background:#fff; color:var(--text); font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; transition:border-color .12s, color .12s; }
 .chip span { font-size:12px; color:var(--text-4); }
 .chip svg { width:15px; height:15px; flex-shrink:0; color:var(--cat,#5A6472); }
 .chip.active svg { color:#fff; }
 .chip:hover { border-color:var(--blue-dk); color:var(--blue-dk); }
 .chip.active { background:var(--blue-dk); border-color:var(--blue-dk); color:#fff; }
-.chip.active span { color:#B9CCE6; }
+.chip.active span { color:#B8CBE3; }
 .filter-count { margin-left:auto; font-size:13.5px; color:var(--text-3); white-space:nowrap; }
 
 /* ── Grupos ── */
@@ -219,7 +226,7 @@ button { font-family:inherit; }
 .card { position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px 22px 20px; display:flex; flex-direction:column; gap:16px; min-width:0; box-shadow:0 1px 2px rgba(16,24,40,.04), 0 2px 8px rgba(16,24,40,.03); transition:box-shadow .18s, border-color .18s, transform .18s; }
 .card::before { content:""; position:absolute; left:0; top:0; right:0; height:3px; background:var(--cat); opacity:.85; }
 .card { cursor:default; }
-.card:hover { box-shadow:0 14px 32px rgba(16,24,40,.10); border-color:#C9D3E0; transform:translateY(-2px); }
+.card:hover { box-shadow:0 14px 32px rgba(7,54,111,.10); border-color:#C6D5E7; transform:translateY(-2px); }
 .card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .card-tag { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cat); background:var(--cat-bg); padding:4px 9px; border-radius:6px; }
 .card-freq { align-self:flex-start; margin-top:-4px; display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--text-2); }
@@ -232,7 +239,7 @@ button { font-family:inherit; }
 .card-title { font-size:17.5px; font-weight:700; line-height:1.25; letter-spacing:-.01em; text-wrap:pretty; }
 .card-desc { font-size:13.5px; line-height:1.5; color:var(--text-2); text-wrap:pretty; }
 .feats { display:flex; flex-wrap:wrap; gap:6px; }
-.feat { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#3A4350; background:#F4F6F9; border:1px solid var(--line-2); padding:4px 9px; border-radius:999px; }
+.feat { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--text); background:var(--bg); border:1px solid var(--line-2); padding:4px 9px; border-radius:999px; }
 .feat::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--cat); }
 .card-actions { margin-top:auto; padding-top:4px; display:flex; flex-direction:column; gap:10px; }
 .btn-ir { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 14px; border-radius:999px; background:var(--blue-dk); color:#fff; font-size:13.5px; font-weight:600; text-decoration:none; flex-shrink:0; transition:background .12s; }
@@ -255,7 +262,7 @@ button { font-family:inherit; }
 .empty strong { font-size:15px; font-weight:600; }
 .empty button { border:none; background:none; color:var(--blue); font-size:14px; font-weight:600; cursor:pointer; }
 .hub-loading { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-3); padding:40px 0; }
-.spin { width:14px; height:14px; border:2px solid var(--line); border-top-color:var(--red); border-radius:50%; animation:spin .7s linear infinite; }
+.spin { width:14px; height:14px; border:2px solid var(--line); border-top-color:var(--turquesa); border-radius:50%; animation:spin .7s linear infinite; }
 @keyframes spin { to { transform:rotate(360deg); } }
 .debug-box { background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:12px; font-size:11px; font-family:monospace; color:var(--text-2); margin:12px 0; white-space:pre-wrap; display:none; }
 
@@ -264,12 +271,14 @@ button { font-family:inherit; }
   .topbar { padding:12px 16px; }
   .brand-logo { height:34px; }
   .brand-div, .brand-text { display:none; }
+  .decide-logo { height:50px; margin:-6px 0; }
+  .brand-logo { display:none; }
   .btn-share { width:44px; height:44px; padding:0; }
   .btn-share .share-label { display:none; }
   .wrap { padding:0 16px; }
   .hero { padding:22px 0 6px; gap:16px; }
   .hero-text { gap:4px; }
-  .hero-app, .hero-office { display:block; }
+  .hero-office { display:block; }
   .tagline { display:none; }
   .greeting { font-size:26px; }
   .search { width:100%; }
@@ -299,9 +308,10 @@ button { font-family:inherit; }
   <div class="brand">
     <img class="brand-logo" src="imagenes/logo_mimp.png" alt="Ministerio de la Mujer y Poblaciones Vulnerables">
     <div class="brand-div"></div>
+    <img class="decide-logo" src="Logo.png" alt="DECIDE MIMP · Datos, territorio y alertas" onerror="this.outerHTML='<div class=&quot;brand-name&quot;>DECIDE MIMP</div>'">
+    <div class="brand-div"></div>
     <div class="brand-text">
-      <div class="brand-name">Enlace MIMP</div>
-      <div class="brand-sub">Oficina General de Monitoreo, Evaluación de Políticas y Gestión Descentralizada</div>
+      <div class="brand-sub">Oficina General de Monitoreo, Evaluación<br>de Políticas y Gestión Descentralizada</div>
     </div>
   </div>
   <button class="btn-share" onclick="shareHub()" aria-label="Compartir enlace">
@@ -314,13 +324,13 @@ button { font-family:inherit; }
   <section class="hero">
     <div class="hero-row">
       <div class="hero-text">
-        <span class="hero-app">Enlace MIMP</span>
+        <span class="hero-app">DECIDE <b>MIMP</b></span>
         <h1 class="greeting">Bienvenida/o</h1>
-        <p class="tagline">Acceso centralizado a tableros, visores y registros de seguimiento.</p>
+        <p class="tagline">Datos, territorio y alertas para la toma de decisiones del MIMP.</p>
         <span class="hero-office">Oficina General de Monitoreo, Evaluación de Políticas y Gestión Descentralizada</span>
       </div>
       <label class="search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7584" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#606A75" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
         <input id="searchInput" type="search" placeholder="Buscar herramienta, sección u oficina…" autocomplete="off">
       </label>
     </div>
@@ -511,8 +521,8 @@ function partesOficina(o) {
 }
 // Colores sobrios por oficina (se asignan en orden de aparición)
 const PALETA = [
-  ['#1F5FA8','#EAF1FA'], ['#1E7F74','#E5F3F0'], ['#6A4F9A','#F0ECF7'],
-  ['#9A6A1A','#FAF1E1'], ['#A23B4E','#F9EBEE'], ['#4A5A6E','#EEF1F5']
+  ['#07366F','#EAF1F9'], ['#159D98','#E5F5F3'], ['#7042B8','#F1EBF9'],
+  ['#606A75','#F3F5F7'], ['#2C6CB0','#EAF1F9'], ['#0F7A76','#E5F5F3']
 ];
 function colorOficina(o) {
   const i = oficinas().indexOf(o);
